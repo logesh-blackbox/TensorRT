@@ -254,7 +254,7 @@ def drop_columns(df: pd.DataFrame, columns: list):
 
 def clean_df(df: pd.DataFrame, inplace=True) -> pd.DataFrame:
     clean_io(df)
-    columns = set([col for col_list in layer_attributes.keys() for col in col_list])
+    columns = set([col for col_dict in layer_attributes.values() for col in col_dict.keys()])
     drop_columns(df, columns)
     df.fillna(0, inplace=inplace)
     return df
